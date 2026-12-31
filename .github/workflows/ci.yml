@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "release/**"]
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# In a private repository the jobs run on pull requests only; pushes run them once it is public.
+jobs:
+  studio:
+    name: studio (ui ${{ matrix.ui }})
+    if: github.event_name != 'push' || github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The pinned library, and the newest 1.x: the Studio is not tied to one version of it.
+        ui: [pinned, latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Install Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: The newest 1.x of the library
+        if: matrix.ui == 'latest'
+        run: pnpm add -D "@shelveslabs/ui@^1"
+
+      - name: Check (format, lint, types, tests, build)
+        run: pnpm run check
+
+      - name: Package checks (publint, types per entry)
+        run: pnpm run check:pack
+
+      - name: The standalone page builds
+        run: pnpm run build:web
+
+  # Required status check: `ci / validate`, the same name the org's reusable CI reports.
+  validate:
+    name: ci / validate
+    needs: [studio]
+    if: always() && (github.event_name != 'push' || github.event.repository.visibility == 'public')
+    runs-on: ubuntu-latest
+    steps:
+      - name: All jobs passed
+        env:
+          RESULT: ${{ needs.studio.result }}
+        run: test "$RESULT" = "success"
+
+  compliance:
+    if: github.event_name != 'push' || github.event.repository.visibility == 'public'
+    uses: shelveslabs/.github/.github/workflows/compliance.yml@main

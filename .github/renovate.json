@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>shelveslabs/.github"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The build tools and the React types an export of the UI Studio pins, in src/export/versions.json, follow the registry.",
+      "managerFilePatterns": ["/^src/export/versions\\.json$/"],
+      "matchStrings": [
+        "\"(?<depName>(@[a-z0-9-]+/)?[a-z0-9.-]+)\":\\s*\"(?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "npm"
+    }
+  ]
+}
