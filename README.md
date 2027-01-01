@@ -1,6 +1,6 @@
 # @shelveslabs/ui-studio
 
-[![CI](https://github.com/shelveslabs/ui-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/shelveslabs/ui-studio/actions/workflows/ci.yml)
+[![CI](https://github.com/ShelvesLabs/ui-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/ShelvesLabs/ui-studio/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/@shelveslabs/ui-studio?logo=npm&color=cb3837)](https://www.npmjs.com/package/@shelveslabs/ui-studio)
 
 UI Studio: put the real `@shelveslabs/ui` components together on a Quick Access panel, a side panel,
