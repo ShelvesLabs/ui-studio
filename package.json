@@ -62,10 +62,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/shelveslabs/ui-studio.git"
+    "url": "git+https://github.com/ShelvesLabs/ui-studio.git"
   },
   "bugs": {
-    "url": "https://github.com/shelveslabs/ui-studio/issues"
+    "url": "https://github.com/ShelvesLabs/ui-studio/issues"
   },
   "homepage": "https://shelveslabs.github.io/packages/ui/studio/",
   "publishConfig": {
